@@ -253,6 +253,7 @@ def check(path: Annotated[Path, typer.Argument()] = Path(".")):
         typer.echo(line)
     if found:
         raise typer.Exit(1)
+    typer.echo("no issues found")
 
 
 @app.command()
