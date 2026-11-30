@@ -229,6 +229,9 @@ def iter_formatting_issues(path: Path, project: dict) -> Iterator[str]:
 def check(path: Annotated[Path, typer.Argument()] = Path(".")):
     """Show where the project in PATH differs from the template. Changes nothing. The formatting setup is checked only
     when git tracks .py files, and the environment only when pyproject.toml has a project table."""
+    # The standard changes with each release, so a result means little without
+    # the version that produced it.
+    typer.echo(f"my-cookiecutter {importlib.metadata.version('my-python-cookiecutter')}")
     pyproject = path / "pyproject.toml"
     if not pyproject.exists():
         typer.echo(f"{pyproject} is missing")
