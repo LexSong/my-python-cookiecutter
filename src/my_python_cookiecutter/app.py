@@ -96,7 +96,13 @@ def init(
     # later step runs inside PATH. --bare keeps pyproject.toml to [project]
     # alone, so the project is not installed until `add-lib`. The template only
     # appends what every project shares.
-    subprocess.run(["uv", "init", "--bare", "--vcs", "none", "--python", python, str(path)], check=True)
+    #
+    # uv init joins the project to any pyproject.toml in a parent folder as a
+    # workspace member, and fails when that file has no [project] table. The
+    # project is always its own repo, so --no-workspace skips that search.
+    subprocess.run(
+        ["uv", "init", "--bare", "--no-workspace", "--vcs", "none", "--python", python, str(path)], check=True
+    )
 
     # Inside another repo, uv init --vcs git skips git init, so the project
     # would silently join the parent repo. So we run git init ourselves, and a
